@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TipMaster World Cup: Matchday Prediction Slip &amp; Head-to-Head Duel</title>
+  <meta name="description" content="Interactive World Cup matchday prediction slip prototype for tipmaster.de with DE/EN support, knockout possession tiebreaker, and zero-backend head-to-head duel links.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="TipMaster World Cup prototype home">
+        <span class="tm-badge" aria-hidden="true">
+          <span class="tm-top">tm</span>
+          <span class="tm-bottom">
+            <span class="tm-cell tm-1">1</span>
+            <span class="tm-cell tm-x">X</span>
+            <span class="tm-cell tm-2">2</span>
+          </span>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">TipMaster</span>
+          <span class="brand-edition" data-i18n="edition">World Cup Hub Prototype</span>
+        </span>
+      </a>
+
+      <nav class="header-actions" aria-label="Controls">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
+          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+        </div>
+        <a class="header-link" href="https://tipmaster.de/world-cup/" target="_blank" rel="noopener noreferrer" data-i18n="liveSite">Live site</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker" data-i18n="heroKicker">Free football manager prediction game since 1997</p>
+          <h1 data-i18n="heroTitle">Your World Cup starts with one scoreline.</h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            Predict exact scores, set knockout tiebreakers, and share instant duel links.
+          </p>
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="#slip" data-i18n="heroPrimaryCta">Build your slip</a>
+            <button type="button" class="btn btn-ghost" id="demoDuelBtn" data-i18n="heroDemoCta">Preview duel</button>
+          </div>
+        </div>
+
+        <aside class="hero-summary" aria-label="Slip overview">
+          <div class="summary-row">
+            <span class="summary-label" data-i18n="summaryMatches">Fixtures filled</span>
+            <strong class="summary-value" id="filledCount">0 / 6</strong>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label" data-i18n="summaryTiebreakers">Knockout tiebreakers</span>
+            <strong class="summary-value" id="tiebreakerCount">0 active</strong>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label" data-i18n="summaryMode">Current mode</span>
+            <strong class="summary-value" id="modeLabel">Solo slip</strong>
+          </div>
+          <p class="summary-note" data-i18n="summaryNote">
+            Zero betting odds, zero trackers. Fixtures and community splits below are sample prototype data modeled on TipMaster’s real scoring rules.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="duel-banner container" id="duelBanner" hidden>
+      <div class="duel-banner-inner">
+        <div>
+          <p class="duel-banner-title" id="duelBannerTitle"></p>
+          <p class="duel-banner-sub" id="duelBannerSub"></p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="clearDuelBtn" data-i18n="exitDuel">Exit duel</button>
+      </div>
+    </section>
+
+    <section class="workspace container" id="slip">
+      <div class="workspace-main">
+        <div class="toolbar">
+          <div class="stage-tabs" role="tablist" aria-label="Tournament stage">
+            <button type="button" class="stage-tab is-active" role="tab" aria-selected="true" data-stage="all" data-i18n="tabAll">All fixtures (6)</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="group" data-i18n="tabGroup">Group stage (4)</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="knockout" data-i18n="tabKnockout">Knockout (2)</button>
+          </div>
+
+          <div class="toolbar-toggles">
+            <label class="toggle-control">
+              <input type="checkbox" id="toggleConsensus" checked>
+              <span data-i18n="toggleConsensus">Top 10% vs All split</span>
+            </label>
+            <button type="button" class="btn btn-secondary btn-sm" id="quickFillBtn" data-i18n="quickFill">Fill sample scores</button>
+          </div>
+        </div>
+
+        <div class="fixture-list" id="fixtureList" aria-live="polite">
+          <noscript>
+            <p class="noscript-note">Enable JavaScript to use the interactive World Cup scoreline steppers and URL duel link generator.</p>
+          </noscript>
+        </div>
+      </div>
+
+      <aside class="workspace-sidebar">
+        <div class="panel">
+          <h2 class="panel-title" data-i18n="clubPanelTitle">Claim your bench</h2>
+          <p class="panel-desc" data-i18n="clubPanelDesc">
+            Add a coach alias and club name before sharing your slip. Club names require at least 10 characters on TipMaster.
+          </p>
+
+          <div class="field">
+            <label for="coachAlias" data-i18n="coachLabel">Coach alias</label>
+            <input id="coachAlias" type="text" maxlength="28" autocomplete="off" placeholder="e.g. CoachKimmich">
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label for="clubName" data-i18n="clubLabel">Club name</label>
+              <span class="char-hint" id="clubCharHint" aria-live="polite">0 / 10 min</span>
+            </div>
+            <input id="clubName" type="text" maxlength="40" autocomplete="off" placeholder="e.g. FC Turnierfieber 26">
+            <p class="field-feedback" id="clubFeedback" data-i18n="clubHintIdle">Enter at least 10 characters so your club passes signup without error.</p>
+          </div>
+
+          <div class="share-actions">
+            <button type="button" class="btn btn-primary btn-block" id="copyLinkBtn" data-i18n="copyDuelLink">Copy duel link</button>
+            <a class="btn btn-secondary btn-block" id="whatsappShareBtn" href="#" target="_blank" rel="noopener noreferrer" data-i18n="shareWhatsApp">Share on WhatsApp</a>
+          </div>
+          <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title" data-i18n="simPanelTitle">Matchday scoring simulator</h2>
+          <p class="panel-desc" data-i18n="simPanelDesc">
+            Test how your slip scores under TipMaster’s exact-score rules: 3 pts exact, 2 pts goal difference, 1 pt 1X2 tendency.
+          </p>
+
+          <button type="button" class="btn btn-secondary btn-block" id="simulateBtn" data-i18n="simulateBtn">Simulate final whistles</button>
+
+          <div class="sim-results" id="simResults" hidden>
+            <div class="sim-score-grid">
+              <div class="sim-metric">
+                <span class="sim-metric-label" data-i18n="yourPoints">Your points</span>
+                <strong class="sim-metric-value" id="yourPointsValue">0</strong>
+              </div>
+              <div class="sim-metric" id="opponentMetric" hidden>
+                <span class="sim-metric-label" id="opponentPointsLabel">Rival points</span>
+                <strong class="sim-metric-value" id="opponentPointsValue">0</strong>
+              </div>
+            </div>
+            <p class="sim-verdict" id="simVerdict"></p>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">TipMaster World Cup: Concept Prototype</strong>
+        <p class="footer-note" data-i18n="footerNote">
+          Built to bridge the live redirect gap on tipmaster.de/world-cup/ with a dedicated tournament slip, upfront club validation, and shareable H2H duel URLs.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="https://tipmaster.de/world-cup/" target="_blank" rel="noopener noreferrer">tipmaster.de/world-cup</a>
+        <a href="https://github.com/Ayoola-tech2024/tipmaster-world-cup-slip" target="_blank" rel="noopener noreferrer" data-i18n="sourceRepo">Source on GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
